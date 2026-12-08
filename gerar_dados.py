@@ -1,5 +1,4 @@
 """Gerador de dados fictícios de um provedor de internet (Presidente Prudente).
-
 Gera contratos.csv e mensalidades.csv para análise de churn e inadimplência.
 Todos os dados são fictícios (Faker + sorteios com seed fixa): resultado reproduzível.
 """
@@ -21,7 +20,7 @@ BAIRROS = ["Centro", "Jardim Bongiovani", "Vila Marcondes",
            "Jardim Aviação", "Vila Formosa", "Jardim Paulista"]
 
 
-# ---------- Geração ----------
+# Geração
 def gerar_contratos(n: int = N_CONTRATOS) -> pd.DataFrame:
     Faker.seed(42)
     rng = random.Random(42)
@@ -75,7 +74,7 @@ def gerar_mensalidades(contratos: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(linhas)
 
 
-# ---------- Validações ----------
+# Validações
 def checar_contratos(df):
     ini, can = pd.to_datetime(df.data_inicio), pd.to_datetime(df.data_cancelamento)
     assert df.contrato_id.is_unique, "contrato_id repetido"
